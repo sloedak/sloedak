@@ -1,0 +1,236 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap");
+
+:root {
+    --bg: #000;
+    --fg: #fff;
+
+    --line: clamp(4px, 0.5vw, 10px);        /* outline thickness */
+    --gap: clamp(16px, 1.8vw, 35px);        /* space between boxes */
+    --page-pad: clamp(16px, 2.1vw, 40px);   /* page margin */
+
+    --text-body: clamp(1rem, 1.5vw, 1.5rem);
+    --text-label: clamp(1.1rem, 2.1vw, 2.5rem);
+    --text-title: clamp(2.5rem, 7.2vw, 8.5rem);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+body {
+    margin: 0;
+    padding: var(--page-pad);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--fg);
+    outline-offset: 4px;
+}
+
+header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "logo title"
+        "nav  nav";
+    align-items: center;
+    column-gap: clamp(16px, 2.4vw, 46px);
+    row-gap: var(--gap);
+    margin-bottom: var(--gap);
+}
+
+header > a {
+    grid-area: logo;
+    display: block;
+    width: clamp(90px, 15.4vw, 296px);
+}
+
+header > a img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+header::after {
+    content: "SLOEDAK";
+    grid-area: title;
+    font-size: var(--text-title);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.01em;
+}
+
+nav {
+    grid-area: nav;
+    border: var(--line) solid var(--fg);
+}
+
+#list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#list li {
+    flex: 1;
+    text-align: center;
+}
+
+#list a {
+    display: block;
+    padding: clamp(8px, 1vw, 18px) 0;
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    line-height: 1.2;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+#list a:hover,
+#list a:focus-visible {
+    background: var(--fg);
+    color: var(--bg);
+    outline-offset: -4px;
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+}
+
+main > section:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+main > section:not(:first-child) {
+    display: flex;
+    flex-direction: column;
+    border: var(--line) solid var(--fg);
+    min-width: 0;
+}
+
+main h2 {
+    margin: 0;
+    padding: clamp(6px, 0.7vw, 14px) 0;
+    border-bottom: var(--line) solid var(--fg);
+    font-size: var(--text-label);
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+#about p {
+    margin: 0;
+    padding: clamp(14px, 1.4vw, 28px) clamp(16px, 1.6vw, 30px) 0;
+}
+
+#about p:last-of-type {
+    padding-bottom: clamp(14px, 1.4vw, 28px);
+}
+
+#projects article {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "logo title"
+        "text text";
+    align-items: center;
+    column-gap: clamp(12px, 1.2vw, 22px);
+    row-gap: clamp(10px, 1.2vw, 22px);
+    padding: clamp(14px, 1.4vw, 26px) clamp(16px, 1.6vw, 30px);
+}
+
+#projects article + article {
+    border-top: var(--line) solid var(--fg);
+}
+
+#projects article img {
+    grid-area: logo;
+    display: block;
+    width: clamp(56px, 5.2vw, 100px);
+    height: clamp(56px, 5.2vw, 100px);
+    object-fit: contain;
+}
+
+#projects article h3 {
+    grid-area: title;
+    margin: 0;
+    font-size: var(--text-label);
+    font-weight: 400;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+#projects article p {
+    grid-area: text;
+    margin: 0;
+}
+
+#contact address {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(14px, 1.4vw, 28px) clamp(16px, 1.6vw, 30px);
+    font-style: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#contact address p {
+    margin: 0;
+}
+
+footer {
+    margin-top: var(--gap);
+    text-align: center;
+    font-size: clamp(0.8rem, 1vw, 1rem);
+    font-weight: 300;
+}
+
+footer p {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        grid-template-columns: auto 1fr;
+    }
+}
