@@ -1,33 +1,17 @@
-/* ==========================================================
-   Sloedak: black background, white outlines, Inter type
-
-   Accessibility notes
-   - White on black is 21:1 contrast.
-   - Text sizes mix rem with vw, so browser text zoom still works.
-   - Layout reflows to one column with no sideways scrolling.
-   - Every interactive element has a visible focus state.
-   - Motion is limited to the page-load wipe and small hover
-     shifts, and is turned off for "reduce motion".
-   - Nothing flashes.
-   ========================================================== */
-
 :root {
     color-scheme: dark;
 
     --bg: #000;
     --fg: #fff;
+    --cyan:   #3de8f0;   
+    --violet: #b794ff;   
+    --pink:   #ff5caa;   
+    --yellow: #ffd60a;   
+    --red:    #ff4a3d;   
 
-    /* Accent palette. Each one has 6:1 contrast or better on black,
-       both as text on black and as a fill under black text. */
-    --cyan:   #3de8f0;   /* About */
-    --violet: #b794ff;   /* Projects */
-    --pink:   #ff5caa;   /* Contact */
-    --yellow: #ffd60a;   /* Thoober */
-    --red:    #ff4a3d;   /* Protocol Red */
-
-    --line: clamp(4px, 0.5vw, 10px);        /* outline thickness */
-    --gap: clamp(16px, 1.8vw, 35px);        /* space between boxes */
-    --page-pad: clamp(16px, 2.1vw, 40px);   /* page margin */
+    --line: clamp(4px, 0.5vw, 10px);     
+    --gap: clamp(16px, 1.8vw, 35px);        
+    --page-pad: clamp(16px, 2.1vw, 40px);   
 
     --text-body:    clamp(1rem,    0.8rem  + 0.6vw, 1.5rem);
     --text-nav:     clamp(0.9rem,  0.6rem  + 1.5vw, 2.5rem);
@@ -74,12 +58,9 @@ a {
     outline-offset: 4px;
 }
 
-/* main only takes focus from the skip link; no ring needed */
 main:focus {
     outline: none;
 }
-
-/* ---------- Skip link ---------- */
 
 .skip-link {
     position: absolute;
@@ -99,8 +80,6 @@ main:focus {
     outline-color: var(--bg);
     outline-offset: -6px;
 }
-
-/* ---------- Header: logo + wordmark + nav ---------- */
 
 header {
     display: grid;
@@ -122,7 +101,7 @@ header {
 
 .logo-link img {
     display: block;
-    width: 100%;           /* overrides the width attribute */
+    width: 100%;           
     height: auto;
     aspect-ratio: 1 / 1;
     object-fit: cover;
@@ -143,8 +122,6 @@ header {
     letter-spacing: 0.01em;
     text-transform: uppercase;
     overflow-wrap: anywhere;
-    /* hard colour shadow; it splits in two (steadily, no flashing)
-       when the logo is hovered or focused */
     text-shadow: 0.04em 0.04em 0 var(--pink);
     transition: text-shadow 0.25s ease;
 }
@@ -160,8 +137,6 @@ header:has(.logo-link:is(:hover, :focus-visible)) .site-title {
     line-height: 1.35;
     max-width: 40ch;
 }
-
-/* ---------- Navigation bar ---------- */
 
 nav {
     grid-area: nav;
@@ -185,13 +160,12 @@ nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.75rem;            /* comfortable touch target */
+    min-height: 2.75rem;            
     padding: clamp(8px, 1vw, 18px) 0.25rem;
     font-size: var(--text-nav);
     line-height: 1.2;
     text-decoration: none;
     text-transform: uppercase;
-    /* resting: a coloured bar along the bottom; on hover it grows to fill the link */
     background: linear-gradient(var(--accent), var(--accent)) no-repeat left bottom / 100% var(--line);
     transition: background-size 0.25s ease, color 0.25s ease;
 }
@@ -203,14 +177,9 @@ nav {
     outline-offset: -6px;
 }
 
-/* ---------- Colour coding ----------
-   Each nav link and the column it points to share an accent. */
-
 #about,    .nav-list a[href="#about"]    { --accent: var(--cyan); }
 #projects, .nav-list a[href="#projects"] { --accent: var(--violet); }
 #contact,  .nav-list a[href="#contact"]  { --accent: var(--pink); }
-
-/* ---------- Main: three boxed columns ---------- */
 
 main {
     display: grid;
@@ -226,7 +195,6 @@ main > section {
     scroll-margin-top: var(--page-pad);
 }
 
-/* Title strip across the top of each column */
 main h2 {
     margin: 0;
     padding: clamp(6px, 0.7vw, 14px) 0.5rem;
@@ -240,7 +208,6 @@ main h2 {
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* The column you just jumped to gets its title bar filled in */
 main > section:target h2 {
     background: var(--accent);
     color: var(--bg);
@@ -252,15 +219,13 @@ main > section:target h2 {
 }
 
 .section-body p {
-    max-width: 65ch;                 /* keeps lines readable */
+    max-width: 65ch;                 
     margin: 0 auto;
 }
 
 .section-body p + p {
     margin-top: 1em;
 }
-
-/* ---------- Projects ---------- */
 
 .project-list {
     flex: 1;
@@ -283,7 +248,6 @@ main > section:target h2 {
 .project-list li:nth-child(1) { --project: var(--yellow); }
 .project-list li:nth-child(2) { --project: var(--red); }
 
-/* Logo + title on the first row, description below */
 .project {
     flex: 1;
     display: grid;
@@ -329,7 +293,6 @@ main > section:target h2 {
     margin: 0;
 }
 
-/* ---------- Contact ---------- */
 
 #contact .section-body {
     display: grid;
@@ -348,7 +311,7 @@ address p {
 .contact-link {
     display: inline-block;
     color: var(--accent);
-    padding: 0.75rem 1rem;           /* bigger tap area */
+    padding: 0.75rem 1rem;         
     text-decoration: underline;
     text-decoration-thickness: 0.08em;
     text-underline-offset: 0.25em;
@@ -361,7 +324,6 @@ address p {
     color: var(--bg);
 }
 
-/* ---------- Footer ---------- */
 
 footer {
     margin-top: var(--gap);
@@ -369,7 +331,6 @@ footer {
     font-weight: 300;
 }
 
-/* three-part bar echoing the three columns */
 footer::before {
     content: "";
     display: block;
@@ -390,7 +351,7 @@ footer small {
 }
 
 .back-to-top {
-    display: none;                   /* only needed on the long stacked layout */
+    display: none;                  
     margin-top: 0.5rem;
 }
 
@@ -400,7 +361,6 @@ footer small {
     text-underline-offset: 0.25em;
 }
 
-/* ---------- Narrow screens: stack the columns ---------- */
 
 @media (max-width: 1000px) {
     main {
@@ -411,8 +371,6 @@ footer small {
         display: block;
     }
 }
-
-/* ---------- Motion (only for visitors who haven't asked for less) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
 
@@ -426,9 +384,6 @@ footer small {
         to   { clip-path: inset(0 0 0 0); }
     }
 
-    /* Page load: logo, wordmark, nav, then the three columns.
-       "backwards" (not "both") so no clip-path lingers afterwards
-       and focus rings are never cut off. */
     .logo-link {
         animation: wipe-y 0.5s var(--ease) backwards;
     }
@@ -471,8 +426,6 @@ footer small {
         transition: none !important;
     }
 }
-
-/* ---------- Windows High Contrast / forced colours ---------- */
 
 @media (forced-colors: active) {
     .nav-list a {
