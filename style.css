@@ -606,9 +606,13 @@ footer small {
 @media (prefers-reduced-motion: no-preference) {
     /* Hold these back until the library takes over, so nothing flashes.
        script.js adds .js-reveal, and removes it again if the library
-       can't run (blocked, offline, or reduced motion). */
-    .js-reveal [data-reveal] {
-        opacity: 0;
+       can't run (blocked, offline, or reduced motion).
+       Use visibility here, NOT opacity: ScrollReveal copies each element's
+       current opacity as the value to fade in to, so pre-hiding with
+       opacity:0 would make the content "reveal" to invisible.
+       Once ScrollReveal adds data-sr-id, this rule stops applying. */
+    .js-reveal [data-reveal]:not([data-sr-id]) {
+        visibility: hidden;
     }
 }
 
