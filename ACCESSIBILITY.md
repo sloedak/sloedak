@@ -49,8 +49,8 @@ Color is never the only signal. Hover, focus, and "current section" states also 
 - Nav links are at least 44px tall. The email and "Back to top" links have padded tap areas.
 
 ### Motion
-- The page has a short load animation (parts of the page wipe in) and small hover tilts.
-- Both are switched off for visitors who set "reduce motion" in their system. Transitions are removed too, and smooth scrolling is turned off.
+- The page has a short load animation (the header wipes in), scroll-reveal fades for the columns, projects, and footer, and small hover tilts.
+- All of these are switched off for visitors who set "reduce motion" in their system. Transitions are removed too, and smooth scrolling is turned off.
 - Nothing flashes or blinks. The wordmark's color shadow changes steadily on hover and does not flicker.
 - Animations use `backwards` fill mode, so no clipping lingers after they finish and focus outlines are never cut off.
 
@@ -58,6 +58,19 @@ Color is never the only signal. Hover, focus, and "current section" states also 
 - The header logo is a link, so its alt text, "Sloedak home", describes where the link goes.
 - Project logos use an empty `alt=""` because the project title is right beside them and would otherwise be read twice.
 - All images have `width` and `height` set to avoid layout shift.
+
+### Theme toggle
+- The dark / light switch is a native `<button>` with `role="switch"` and `aria-checked`. Screen readers announce it as "Dark mode, switch, on" or "off". Space and Enter both work.
+- It is 44px tall, has a visible focus outline, and shows the mode with both position (the fill slides) and icons, not color alone.
+- It stays hidden until JavaScript runs, so there's never a button that does nothing.
+- The light theme keeps contrast high. Black on white is 21:1, and each accent is darkened to at least 5:1 on white: cyan `#00727c` 5.7, violet `#6b3fd4` 6.4, pink `#c2185b` 5.9, yellow `#8a6500` 5.3, red `#c62828` 5.6.
+- The choice is saved in `localStorage`, and the page cross-fades between themes only when the visitor hasn't asked for reduced motion.
+
+### Scroll reveal
+- ScrollReveal normally hides content with `visibility: hidden`, which removes it from screen readers and the Tab order until it scrolls into view. The stylesheet overrides this so everything stays reachable, and only the opacity fades.
+- With "reduce motion" on, ScrollReveal doesn't run at all and nothing is hidden.
+- If the library is blocked or offline, a guard in `script.js` makes the content visible.
+- When printing, everything is shown.
 
 ### Forced colors (Windows High Contrast)
 - Colored fills and shadows are replaced by the system palette.
@@ -86,6 +99,10 @@ Run through this after any change.
 - [ ] Check a 320px-wide window.
 
 **Preferences**
+- [ ] Tab to the dark / light switch and flip it with Space or Enter. The theme changes, the state is announced, and the focus outline stays visible.
+- [ ] Reload the page. The chosen theme is remembered with no flash of the other one.
+- [ ] Check contrast and focus rings in both themes.
+- [ ] Block the ScrollReveal CDN (or go offline). All content is still visible.
 - [ ] Turn on "reduce motion" in your system. The load animation does not play, and hover tilts stay still.
 - [ ] Try Windows High Contrast or forced colors. All text is readable and states are visible.
 
