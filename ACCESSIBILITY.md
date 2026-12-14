@@ -15,7 +15,7 @@ If you run into a barrier, email **dakotajbarber@gmail.com** with the page, your
 - One `<h1>` (the site name), `<h2>` for About, Projects, and Contact, and `<h3>` for each project. No heading levels are skipped.
 - Each section is labelled by its own heading with `aria-labelledby`, so screen readers announce it as a named region.
 - A "Skip to main content" link is the first focusable element. It appears on screen when focused.
-- Projects and nav items are real lists, with `role="list"` so Safari and VoiceOver still announce them as lists.
+- Projects and nav items are real lists (`<ul>`). I left off `role="list"` because the W3C validator flags it as redundant. The one trade-off is that Safari with VoiceOver may not announce them as lists, since the CSS removes the bullets. Other browsers and screen readers keep the list semantics.
 - A "Back to top" link appears on the stacked (narrow) layout.
 - The page language is set with `lang="en"`.
 
@@ -89,7 +89,7 @@ Run through this after any change.
 **Screen reader** (VoiceOver on macOS and iOS, NVDA on Windows, TalkBack on Android)
 - [ ] Landmarks and headings list correctly (use the rotor or headings list).
 - [ ] Nav is announced as "Primary" navigation, with three items.
-- [ ] The projects list announces "list, 2 items".
+- [ ] The projects list announces "list, 2 items" (Safari with VoiceOver may skip this; see Structure and navigation).
 - [ ] The header logo link reads as "Sloedak home".
 - [ ] The email link reads clearly as a link.
 
